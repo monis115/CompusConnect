@@ -4,6 +4,16 @@ CampusConnect coordinates admissions across nine staff and student roles. Agents
 
 [Companion backend](https://github.com/monis115/CampusConnect) · [Build scripts](package.json)
 
+## Application tracking walkthrough
+
+Follow a fictional applicant from an ID search through admission and visa updates. These illustrations use fictional data and show the workflow without running the application.
+
+![Search by application ID → Review the admission decision → Check visa progress](docs/demo/preview.gif)
+
+[Download the 15-second video](docs/demo/walkthrough.mp4)
+
+[1. Search by application ID](docs/demo/step-1.png) · [2. Review the admission decision](docs/demo/step-2.png) · [3. Check visa progress](docs/demo/step-3.png)
+
 ## Local Docker sandbox
 
 Run from the repository root with Docker Compose v2. This is a disposable development configuration. Use fictional records only.
