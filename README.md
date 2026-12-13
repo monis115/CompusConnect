@@ -4,6 +4,18 @@ CampusConnect coordinates admissions across nine staff and student roles. Agents
 
 [Companion backend](https://github.com/monis115/CampusConnect) · [Build scripts](package.json)
 
+## Local Docker sandbox
+
+Run from the repository root with Docker Compose v2. This is a disposable development configuration. Use fictional records only.
+
+```sh
+docker compose -f compose.local.yaml up --build
+```
+
+Start the matching backend first. Open http://localhost:4200 after Angular finishes compiling. Run only one frontend at a time. The development server uses the browser on the Docker host. This runs the web client only.
+
+Stop with `docker compose -f compose.local.yaml down -v` to discard sandbox data.
+
 ## How the application fits together
 
 ```mermaid
