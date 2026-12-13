@@ -1,59 +1,38 @@
-# CompusConnect
+# CampusConnect · User interface
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.1.
+CampusConnect coordinates admissions across nine staff and student roles. Agents can track applicants, submit telex details, request visa stamping and follow document returns.
 
-## Development server
+[Companion backend](https://github.com/monis115/CampusConnect) · [Build scripts](package.json)
 
-To start a local development server, run:
+## How the application fits together
 
-```bash
-ng serve
+```mermaid
+flowchart TD
+  UI["Angular 20 portal"] -->|HTTP| API["Spring Boot 3.5.6 on Java 21"]
+  API --> S["Agent and admissions services"]
+  S --> J["Spring Data JPA"]
+  J --> DB[("MySQL")]
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Run locally
 
-## Code scaffolding
+Use Node.js 22.12 or a compatible later 22.x release and npm. Start the companion API first. Check the API base URL in the client configuration and confirm it points to a local instance. Keep live accounts and data out of development builds.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```sh
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open http://localhost:4200. If requests fail, check the destination in the browser Network panel and confirm the backend permits the local origin.
 
-```bash
-ng generate --help
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Compile the web application |
+| `npm test` | Run the Angular test suite |
+| `npm run watch` | Rebuild on changes during development |
 
-## Building
+## Demo walkthrough
 
-To build the project run:
+1. Use a local test account with a fictional applicant assigned to an agent.\n2. Open the agent dashboard and locate the applicant.\n3. Show the document request and travel details screens. Avoid sending live notifications.
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Capture only the application window. Exclude credentials, personal records, real documents and browser notifications.
